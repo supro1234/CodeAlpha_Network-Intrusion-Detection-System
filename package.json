@@ -1,0 +1,16 @@
+{
+  "name": "aegis-netvision",
+  "version": "1.0.0",
+  "description": "Unified network analyzer and proxy",
+  "main": "index.js",
+  "scripts": {
+    "install-deps": "npm install --prefix frontend && .\\.venv\\Scripts\\python.exe -m pip install -r backend/requirements.txt",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": ".\\.venv\\Scripts\\python.exe backend/main.py",
+    "_dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev": "node scripts/elevate.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

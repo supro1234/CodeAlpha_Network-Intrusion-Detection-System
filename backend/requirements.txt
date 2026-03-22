@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+scapy
+mitmproxy
+websockets
+python-dotenv
+psutil
+pydivert

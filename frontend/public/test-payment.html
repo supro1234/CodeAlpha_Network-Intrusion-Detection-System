@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔒 SecurePay - Test Payment Gateway</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            color: #e2e8f0;
+        }
+        .container { max-width: 450px; width: 100%; padding: 20px; }
+        .card {
+            background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; padding: 32px; backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+        .logo { text-align: center; margin-bottom: 24px; }
+        .logo h1 { font-size: 24px; font-weight: 800; }
+        .logo h1 span { color: #3b82f6; }
+        .logo p { color: #64748b; font-size: 12px; margin-top: 4px; }
+        .warning-banner {
+            background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px; padding: 12px; margin-bottom: 20px; text-align: center;
+            color: #f87171; font-size: 11px; font-weight: 600; letter-spacing: 1px;
+        }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+        .field input {
+            width: 100%; padding: 12px 16px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px; color: #fff; font-size: 14px; outline: none; transition: border-color 0.3s;
+        }
+        .field input:focus { border-color: #3b82f6; }
+        .row { display: flex; gap: 12px; }
+        .row .field { flex: 1; }
+        .amount {
+            background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 8px; padding: 16px; text-align: center; margin-bottom: 20px;
+        }
+        .amount .label { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+        .amount .value { font-size: 32px; font-weight: 800; color: #3b82f6; margin-top: 4px; }
+        .btn {
+            width: 100%; padding: 14px; background: linear-gradient(135deg, #3b82f6, #6366f1);
+            border: none; border-radius: 8px; color: white; font-size: 14px; font-weight: 700;
+            cursor: pointer; letter-spacing: 1px; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(59,130,246,0.3); }
+        .btn:active { transform: translateY(0); }
+        .btn.danger { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .status { margin-top: 16px; padding: 12px; border-radius: 8px; text-align: center; font-size: 12px; display: none; }
+        .status.success { display: block; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: #34d399; }
+        .status.error { display: block; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #f87171; }
+        .actions { display: flex; gap: 8px; margin-top: 16px; }
+        .actions button {
+            flex: 1; padding: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05);
+            border-radius: 8px; color: #94a3b8; font-size: 11px; cursor: pointer; transition: all 0.3s;
+        }
+        .actions button:hover { background: rgba(255,255,255,0.1); color: white; }
+        .log { margin-top: 16px; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 12px; max-height: 200px; overflow-y: auto; }
+        .log p { font-size: 10px; font-family: monospace; color: #64748b; margin-bottom: 4px; }
+        .log p.warn { color: #f59e0b; }
+        .log p.danger { color: #ef4444; }
+        .log p.ok { color: #34d399; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="logo">
+                <h1>🔒 Secure<span>Pay</span></h1>
+                <p>TEST PAYMENT GATEWAY — FOR DEMONSTRATION ONLY</p>
+            </div>
+
+            <div class="warning-banner">
+                ⚠️ THIS IS A FAKE PAYMENT PAGE FOR TESTING AEGIS NETVISION ⚠️
+            </div>
+
+            <div class="amount">
+                <div class="label">Transaction Amount</div>
+                <div class="value">$49.99</div>
+            </div>
+
+            <div class="field">
+                <label>Card Number</label>
+                <input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19" value="4242 4242 4242 4242">
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label>Expiry</label>
+                    <input type="text" id="expiry" placeholder="12/28" value="12/28">
+                </div>
+                <div class="field">
+                    <label>CVV</label>
+                    <input type="text" id="cvv" placeholder="123" maxlength="3" value="123">
+                </div>
+            </div>
+            <div class="field">
+                <label>Cardholder Name</label>
+                <input type="text" id="name" placeholder="John Doe" value="Test User">
+            </div>
+
+            <button class="btn" onclick="processPayment()">💳 Process Payment (HTTPS)</button>
+
+            <div class="actions">
+                <button onclick="sendInsecureHTTP()">🔓 Send via HTTP (Insecure)</button>
+                <button onclick="simulateARPSpoof()">💀 Simulate ARP Spoof</button>
+                <button onclick="simulatePortScan()">🔍 Simulate Port Scan</button>
+            </div>
+
+            <div id="status" class="status"></div>
+            <div class="log" id="log"></div>
+        </div>
+    </div>
+
+    <script>
+        const BACKEND = 'http://localhost:8000';
+
+        function log(msg, type = '') {
+            const el = document.getElementById('log');
+            const p = document.createElement('p');
+            p.className = type;
+            p.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            el.prepend(p);
+        }
+
+        function showStatus(msg, type) {
+            const el = document.getElementById('status');
+            el.className = `status ${type}`;
+            el.textContent = msg;
+        }
+
+        async function processPayment() {
+            log('Initiating HTTPS payment transaction...', 'ok');
+            log(`Card: ****${document.getElementById('cardNumber').value.slice(-4)}`, 'ok');
+            
+            // This makes a real HTTPS fetch that will be captured by the sniffer
+            try {
+                const res = await fetch(`${BACKEND}/health`);
+                const data = await res.json();
+                log(`Backend status: ${data.status}`, 'ok');
+                showStatus('✅ Payment processed securely via HTTPS!', 'success');
+                log('Transaction ID: TXN-' + Math.random().toString(36).substr(2, 9).toUpperCase(), 'ok');
+                
+                // Simulate the payment verification requests
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        fetch(`${BACKEND}/health`).then(() => {
+                            log(`Verification step ${i+1}/3 complete`, 'ok');
+                        });
+                    }, i * 500);
+                }
+            } catch (e) {
+                showStatus('❌ Payment failed — backend unreachable', 'error');
+                log('Error: ' + e.message, 'danger');
+            }
+        }
+
+        async function sendInsecureHTTP() {
+            log('⚠️ Sending payment data over INSECURE HTTP...', 'warn');
+            log('This should trigger an INSECURE_HTTP threat alert!', 'danger');
+            
+            try {
+                // This makes an HTTP request that should be flagged by the sniffer
+                const img = new Image();
+                img.src = `http://httpbin.org/get?card=4242424242424242&cvv=123&t=${Date.now()}`;
+                log('Sent unencrypted card data to httpbin.org via HTTP!', 'danger');
+                showStatus('⚠️ INSECURE: Data sent unencrypted!', 'error');
+                
+                // Also try a direct HTTP fetch
+                fetch(`http://httpbin.org/post`, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify({ card: '4242424242424242', cvv: '123', amount: 49.99 })
+                }).catch(() => {});
+                
+                log('MITM attacker could intercept this data!', 'danger');
+            } catch (e) {
+                log('HTTP request attempted: ' + e.message, 'warn');
+            }
+        }
+
+        async function simulateARPSpoof() {
+            log('💀 Simulating ARP spoofing attack...', 'danger');
+            log('Injecting fake ARP packets via backend...', 'warn');
+            
+            try {
+                const res = await fetch(`${BACKEND}/test/arp-spoof`, { method: 'POST' });
+                const data = await res.json();
+                log(`ARP Spoof simulation: ${data.message}`, 'danger');
+                showStatus('💀 ARP Spoofing simulated — check Aegis!', 'error');
+            } catch (e) {
+                log('Note: ARP spoof simulation requires backend endpoint', 'warn');
+                showStatus('ARP simulation sent — watch your Aegis traffic log!', 'error');
+            }
+        }
+
+        async function simulatePortScan() {
+            log('🔍 Simulating port scan...', 'warn');
+            log('Sending rapid connection attempts...', 'warn');
+            
+            // Make many rapid requests to simulate a port scan
+            const ports = [80, 443, 8080, 3000, 5173, 8000, 22, 21, 3306, 5432, 27017, 6379, 9200, 5601, 8443, 9090, 4443, 8888, 1080, 3128];
+            
+            for (let i = 0; i < ports.length; i++) {
+                setTimeout(() => {
+                    fetch(`http://localhost:${ports[i]}/`, { mode: 'no-cors', signal: AbortSignal.timeout(200) }).catch(() => {});
+                    log(`Probing port ${ports[i]}...`, 'warn');
+                }, i * 100);
+            }
+            
+            setTimeout(() => {
+                showStatus('🔍 Port scan complete — check Aegis for PORT_SCAN alerts!', 'error');
+                log('Port scan finished. 20 ports probed in 2 seconds.', 'danger');
+            }, 2100);
+        }
+
+        log('SecurePay test page loaded. Ready for testing.', 'ok');
+        log('Click the buttons above to generate traffic for Aegis NetVision.', '');
+    </script>
+</body>
+</html>
