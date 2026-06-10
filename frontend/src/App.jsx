@@ -7,7 +7,7 @@ import WelcomeScreen from './components/UI/WelcomeScreen';
 
 function App() {
   const [started, setStarted] = useState(false);
-  const { packets, threats, connected, engineActive, blockedIps, toggleEngine, blockIp, clearThreats, demoMode } = useTraffic();
+  const { packets, threats, connected, engineActive, blockedIps, toggleEngine, blockIp, clearThreats } = useTraffic();
   const [selectedPacket, setSelectedPacket] = useState(null);
   const [selectedIp, setSelectedIp] = useState(null);
 
@@ -48,11 +48,6 @@ function App() {
               <span className={`text-[9px] px-2 py-0.5 rounded font-bold tracking-widest ${connected ? 'bg-emerald-500/10 text-emerald-400' : 'bg-red-500/10 text-red-400'}`}>
                 {connected ? 'WS_CONNECTED' : 'CONNECTING...'}
               </span>
-              {demoMode && (
-                <span className="text-[9px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-bold tracking-widest border border-amber-500/30">
-                  ⚡ DEMO MODE
-                </span>
-              )}
               {threats.length > 0 && (
                 <span className="text-[9px] px-2 py-0.5 rounded bg-red-500/10 text-red-400 font-bold tracking-widest flex items-center gap-1">
                   <AlertTriangle size={9} /> {threats.length} THREATS

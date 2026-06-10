@@ -28,6 +28,20 @@ NetVision is a high-performance, real-time local network analyzer and intercepti
 
 ---
 
+##  Screenshots
+
+> 📸 _Screenshots coming soon — drop your images in the `screenshots/` folder and link them here._
+
+| 3D Network HUD | Threat Alerts Panel |
+|:---:|:---:|
+| *(screenshot here)* | *(screenshot here)* |
+
+| Live Traffic Log | Packet Inspection View |
+|:---:|:---:|
+| *(screenshot here)* | *(screenshot here)* |
+
+---
+
 ##  Technical Architecture
 
 ```mermaid
@@ -70,7 +84,22 @@ graph TD
 
 ## 🚀 Getting Started
 
-### Prerequisites
+### ☁️ Deploy to Vercel (Frontend Demo)
+
+> **Note:** Vercel hosts the **frontend only** — live packet sniffing requires the Python backend running locally or on a server. When no backend is detected, the app automatically enters **Demo Mode** with realistic mock traffic.
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/NetVision)
+
+**Manual Vercel deployment steps:**
+1. Push the `NetVision/` folder to a GitHub repository.
+2. Go to [vercel.com](https://vercel.com) → **Add New Project** → Import your repo.
+3. Vercel auto-detects the `vercel.json` — no extra config needed.
+4. *(Optional)* Add environment variable `VITE_BACKEND_URL` pointing to your hosted backend URL.
+5. Click **Deploy** → your 3D HUD is live! 🚀
+
+---
+
+### Prerequisites (Local / Full Setup)
 
 1.  **Python 3.10+**: Ensure Python is added to your PATH.
 2.  **Node.js 18+**: For running the frontend.
