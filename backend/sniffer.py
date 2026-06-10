@@ -220,6 +220,8 @@ class NetworkSniffer:
             elif win_packet.udp: proto_name = "UDP"
             elif win_packet.icmp: proto_name = "ICMP"
             
+            is_https = win_packet.tcp and (dport == 443 or sport == 443)
+            
             # Convert raw payload to analyze HTTP and DNS
             payload = win_packet.payload
             
@@ -380,8 +382,6 @@ class NetworkSniffer:
                     self._add_alert(alert)
                     self._large_pkt_counts[key] = []
                     action = "DROP"
-
-            is_https = win_packet.tcp and (dport == 443 or sport == 443)
 
             data = {
                 "src": src_ip if src_ip else "unknown", 
