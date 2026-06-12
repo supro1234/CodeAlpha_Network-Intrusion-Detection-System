@@ -30,15 +30,9 @@ NetVision is a high-performance, real-time local network analyzer and intercepti
 
 ##  Screenshots
 
-> 📸 _Screenshots coming soon — drop your images in the `screenshots/` folder and link them here._
-
-| 3D Network HUD | Threat Alerts Panel |
-|:---:|:---:|
-| *(screenshot here)* | *(screenshot here)* |
-
-| Live Traffic Log | Packet Inspection View |
-|:---:|:---:|
-| *(screenshot here)* | *(screenshot here)* |
+<img width="1916" height="874" alt="image" src="https://github.com/user-attachments/assets/ddda832f-0aad-4f58-b8ed-6e0cb47be8c2" />
+<img width="1919" height="884" alt="image" src="https://github.com/user-attachments/assets/2cac4d28-6170-4810-8a59-6e6d16230c18" />
+<img width="1912" height="894" alt="image" src="https://github.com/user-attachments/assets/55e4ffbc-b44c-4ef5-ae97-7b8e3571fd44" />
 
 ---
 
